@@ -76,9 +76,10 @@ enum Kashida {
     ]
 
     /// ارتفاع الرقم، والفراغ حوله فوق الكشيدة، وبين أسفله وأعلى الوصلة — بكسل صورة السطر (٣ لكل نقطة)
-    static let digitPx: CGFloat = 106
-    static let padPx: CGFloat = 16
-    static let gapPx: CGFloat = 11
+    /// (الرقم بارتفاع جسم الحروف تقريبًا، ومسافة واضحة فوق الكشيدة وعن الحرفين على جانبيه)
+    static let digitPx: CGFloat = 96
+    static let padPx: CGFloat = 26
+    static let gapPx: CGFloat = 24
     /// أعمق نزول يُحجز تحت خط الأساس لأي شهر بالثلث (ذيل الراء وكسرتها…) — بكسل
     static let descPx: CGFloat = 290
 
@@ -91,7 +92,7 @@ enum Kashida {
         guard !Lang.isEN, (1...12).contains(m) else { return nil }
         let shami = greg && Calli.shami
         let numText = ar(day)
-        let key = "\(font.rawValue)|\(greg)|\(m)|\(numText)|\(plain)|\(shami)"
+        let key = "\(font.rawValue)|\(greg)|\(m)|\(numText)|\(plain)|\(shami)|\(Settings.westernDigits)"
         lock.lock(); let hit = cache[key]; lock.unlock()
         if let hit { return hit }
         guard let num = number(numText, font: font) else { return nil }
@@ -107,7 +108,8 @@ enum Kashida {
                 out = KMonth(img: img, num: num,
                              numRect: CGRect(x: mid - num.size.width / 2, y: bottom - num.size.height,
                                              width: num.size.width, height: num.size.height),
-                             layTop: CGFloat(j.layTop) / PX, bottom: descPx / PX, label: "\(numText) \(label)")
+                             layTop: min(CGFloat(j.layTop) / PX, bottom - num.size.height), bottom: descPx / PX,
+                             label: "\(numText) \(label)")
             }
         } else {
             let joints = greg ? (shami ? gsJoint : gmJoint) : hmJoint
@@ -118,7 +120,8 @@ enum Kashida {
                     out = KMonth(img: t.img, num: num,
                                  numRect: CGRect(x: (t.start + t.end) / 2 - num.size.width / 2, y: bottom - num.size.height,
                                                  width: num.size.width, height: num.size.height),
-                                 layTop: t.layTop, bottom: max(descPx / PX, t.bottom), label: "\(numText) \(label)")
+                                 layTop: min(t.layTop, bottom - num.size.height), bottom: max(descPx / PX, t.bottom),
+                                 label: "\(numText) \(label)")
                 }
             }
         }
@@ -202,10 +205,11 @@ enum Kashida {
                 g.translateBy(x: margin, y: baseY)
                 g.scaleBy(x: k, y: -k)
                 // الجزء الثاني يسارًا، والجسر، ثم الجزء الأول يمينًا
-                g.saveGState(); g.translateBy(x: -ib.minX, y: 0); CTLineDraw(b, g); g.restoreGState()
+                // موضع النص ليس من حالة الرسم: بعد كل سطر يتقدّم بعرضه، فيُصفَّر قبل كل سطر وإلا انزاح الثاني خارج الصورة
+                g.saveGState(); g.translateBy(x: -ib.minX, y: 0); g.textPosition = .zero; CTLineDraw(b, g); g.restoreGState()
                 g.setFillColor(UIColor.white.cgColor)
                 g.fill(CGRect(x: ib.width - 0.6, y: lo, width: runU + 1.2, height: hi - lo))
-                g.saveGState(); g.translateBy(x: ib.width + runU - ia.minX, y: 0); CTLineDraw(a, g); g.restoreGState()
+                g.saveGState(); g.translateBy(x: ib.width + runU - ia.minX, y: 0); g.textPosition = .zero; CTLineDraw(a, g); g.restoreGState()
             }
             let topU = max(ia.maxY, ib.maxY, hi), botU = min(ia.minY, ib.minY, lo)
             return TextOut(img: img, start: margin + ib.width * k, end: margin + (ib.width + runU) * k,
@@ -243,6 +247,7 @@ enum Kashida {
             g.textMatrix = .identity
             g.translateBy(x: ox, y: baseY)
             g.scaleBy(x: k, y: -k)
+            g.textPosition = .zero
             CTLineDraw(l2, g)
         }
         return TextOut(img: img, start: ox + min(x1, x2) * k, end: ox + max(x1, x2) * k,
@@ -251,9 +256,11 @@ enum Kashida {
 
     // MARK: رقم اليوم
 
-    /// الرقم بخط أرقام الويدجت (العريض)، بارتفاع ثابت مهما كانت أرقامه فلا يكبر يوم ويصغر آخر
+    /// الرقم بخط أرقام الويدجت (العريض)، بارتفاع ثابت مهما كانت أرقامه فلا يكبر يوم ويصغر آخر.
+    /// مع «الأرقام الإنجليزية»: أرقام رفيقي عربية الشكل دائمًا، فيُرسم الرقم بخط الويدجت نفسه مثل السنة بجانبه
     static func number(_ s: String, font: WFont) -> UIImage? {
-        let ps = font.digitsPS ?? "HilalDigits-Bold"
+        let latin = Settings.westernDigits || Lang.isEN
+        let ps = font.digitsPS ?? (latin ? font.ps : "HilalDigits-Bold")
         guard UIFont(name: ps, size: 20) != nil else { return nil }
         let ct = CTFontCreateWithName(ps as CFString, 100, nil)
         let l = line(s, ct)
@@ -271,6 +278,7 @@ enum Kashida {
             // أسفل الصورة = خط أساس الأرقام
             g.translateBy(x: 1 - ink.minX * k, y: H - 0.5)
             g.scaleBy(x: k, y: -k)
+            g.textPosition = .zero
             CTLineDraw(l, g)
         }
     }

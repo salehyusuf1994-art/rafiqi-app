@@ -691,8 +691,9 @@ enum GalleryShots {
             func shotAt(_ info: WInfo, _ date: Date, font: WFont, tag: String) {
                 let f = WidgetFamily.systemMedium
                 let size = WidgetPreview.size(f)
+                // بلا طقس: ويدجت الصلاة لا تحمل الطقس، فلا تظهر شارة «آخر تحديث للطقس» في لقطات بتاريخ آخر
                 var e = HEntry(date: date, slot: .mm, size: size, tint: tints[0].1, greg: false,
-                               weather: weather, preview: true, inApp: false, family: f)
+                               weather: nil, preview: true, inApp: false, family: f)
                 var st = WStyle(); st.font = font
                 e.style = st
                 e.kind = info.id

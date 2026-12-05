@@ -112,6 +112,16 @@ final class DayPrayersTests: XCTestCase {
                     XCTAssertGreaterThanOrEqual(t.end - t.start, run - 0.5, "\(font.rawValue) \(word): الكشيدة تتسع للرقم")
                     XCTAssertTrue(t.start > 0 && t.end < t.img.size.width, "\(font.rawValue) \(word)")
                     XCTAssertTrue(t.strokeTop > 20 && t.strokeTop < 323 / 3, "\(font.rawValue) \(word)")
+                    // نصفا الكلمة متصلان بالكشيدة من الجهتين (لا ينزاح نصف خارج الصورة ولا يبتعد عنها)
+                    let cg = try XCTUnwrap(t.img.cgImage)
+                    let ink = inkColumns(cg)
+                    let sc = CGFloat(cg.width) / t.img.size.width
+                    let e1 = min(cg.width, Int((t.end + 2) * sc) + 1), e0 = min(Int(t.end * sc), e1 - 1)
+                    let s0 = max(0, Int((t.start - 2) * sc)), s1 = Int(t.start * sc) + 1
+                    XCTAssertTrue(ink[e0..<e1].contains(true), "\(font.rawValue) \(word): الجزء الأول ملاصق للكشيدة")
+                    XCTAssertTrue(ink[s0..<s1].contains(true), "\(font.rawValue) \(word): الجزء الثاني ملاصق للكشيدة")
+                    // الحبر لا يلامس حافتي الصورة (لا قصّ)
+                    XCTAssertFalse(ink.first! || ink.last!, "\(font.rawValue) \(word): مقصوص")
                 }
             }
         }
@@ -122,6 +132,18 @@ final class DayPrayersTests: XCTestCase {
         XCTAssertNotNil(Calli.png("lbl_agoto_t_n"))
         XCTAssertEqual(Words.text("lbl_agoto_t"), "مضى على")
         XCTAssertEqual(Words.en("lbl_agoto_t"), "Since")
+    }
+
+    /// أعمدة فيها حبر (بكسل)
+    private func inkColumns(_ cg: CGImage) -> [Bool] {
+        let w = cg.width, h = cg.height
+        var buf = [UInt8](repeating: 0, count: w * h * 4)
+        let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var out = [Bool](repeating: false, count: w)
+        for y in 0..<h { for x in 0..<w where !out[x] && buf[(y * w + x) * 4 + 3] > 40 { out[x] = true } }
+        return out
     }
 
     private func alphaColumn(_ cg: CGImage, _ x: Int) -> [UInt8] {
