@@ -244,10 +244,11 @@ enum Kashida {
     // MARK: رقم اليوم
 
     /// الرقم بخط أرقام الويدجت (العريض)، بارتفاع ثابت مهما كانت أرقامه فلا يكبر يوم ويصغر آخر.
-    /// مع «الأرقام الإنجليزية»: أرقام رفيقي عربية الشكل دائمًا، فيُرسم الرقم بخط الويدجت نفسه مثل السنة بجانبه
+    /// مع «الأرقام الإنجليزية»: أرقام رفيقي عربية الشكل دائمًا، وأرقام الثلث اللاتينية رفيعة صغيرة لا تُقرأ فوق الكشيدة،
+    /// فيُرسم الرقم بخط ريدكس العريض (خط النص الإنجليزي في التطبيق)
     static func number(_ s: String, font: WFont) -> UIImage? {
         let latin = Settings.westernDigits || Lang.isEN
-        let ps = font.digitsPS ?? (latin ? font.ps : "HilalDigits-Bold")
+        let ps = font.digitsPS ?? (latin ? WFont.readex.ps : "HilalDigits-Bold")
         guard UIFont(name: ps, size: 20) != nil else { return nil }
         let ct = CTFontCreateWithName(ps as CFString, 100, nil)
         let l = line(s, ct)
