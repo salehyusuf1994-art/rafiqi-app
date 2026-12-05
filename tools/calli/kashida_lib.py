@@ -10,12 +10,14 @@ CUTS = {
     'gm9': 201, 'gm10': 167, 'gm11': 170, 'gm12': 176,
     'hm1': 197, 'hm2': 120, 'hm3': 71, 'hm4': 82, 'hm5': 554, 'hm6': 571, 'hm7': 131, 'hm8': 209,
     'hm9': 179, 'hm10': 202, 'hm11': 245, 'hm12': 81,
-    # الأشهر الشامية (آذار وآب حروفهما منفصلة): كانـون يُمدّ قوس نونها الأخيرة مثل لام «الأول»
-    'gs1': 371, 'gs2': 148, 'gs4': 187, 'gs5': 145, 'gs6': 301, 'gs7': 166, 'gs9': 170,
-    'gs10': 552, 'gs11': 530, 'gs12': 394,
+    # الأشهر الشامية (آذار وآب حروفهما منفصلة): كانـون بعد النون الأولى (نقطتها تنتقل معها)
+    'gs1': 473, 'gs2': 148, 'gs4': 187, 'gs5': 145, 'gs6': 301, 'gs7': 166, 'gs9': 170,
+    'gs10': 552, 'gs11': 530, 'gs12': 496,
 }
 # الحركة/الزخرفة العابرة للقطع تتبع الحرف الذي فوقه/تحته: يمين القطع (الحرف السابق في القراءة)
 SIDE_DEFAULT = 'right'
+# نقاط تتبع حرفها يمين القطع وإن كانت كلها يساره (نقطة النون في «كانـون» مزاحة يسار سنّها) — نقطة بكسل داخلها (x, y)
+FORCE_RIGHT = {'gs1': [(465, 111)], 'gs12': [(489, 110)]}
 
 
 def load(name):
@@ -56,19 +58,20 @@ def stretch(name, L, ornaments=True, xc=None, info=False):
     main = set(np.unique(lab[top:bot + 1, xc])) - {0}
     out = np.zeros((H, W + L, 4), np.uint8)
     left = src[:, :xc].copy(); right = src[:, xc:].copy()
+    forced = {int(lab[y, x]) for x, y in FORCE_RIGHT.get(name, [])} - {0}
     movers = []
     for k in range(1, n + 1):
         if k in main:
             continue
         xs = np.where((lab == k).any(0))[0]
-        if xs.min() < xc <= xs.max():
+        if xs.min() < xc <= xs.max() or k in forced:
             movers.append(k)
     lo = ro = 0   # كم يتجاوز ما ينتقل يسارًا/يمينًا حدّ القطع (ليبقى عمود المدّ نظيفًا)
     for k in movers:
         m = lab == k
         # يتبع جهة أغلب كتلته
         xs = np.where(m)[1]
-        go_right = (xs >= xc).mean() >= 0.5 if SIDE_DEFAULT == 'mass' else (xs >= xc).mean() >= 0.35
+        go_right = k in forced or ((xs >= xc).mean() >= 0.5 if SIDE_DEFAULT == 'mass' else (xs >= xc).mean() >= 0.35)
         if go_right: ro = max(ro, xc - int(xs.min()))
         else: lo = max(lo, int(xs.max()) - xc + 1)
         pix = src * m[..., None]

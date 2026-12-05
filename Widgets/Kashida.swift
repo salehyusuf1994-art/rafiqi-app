@@ -59,7 +59,7 @@ enum Kashida {
         "hmk10": KJoint(start: 202, base: 6, col: 205, top: 202, bottom: 212, layTop: 90, width: 297),
         "hmk11": KJoint(start: 245, base: 6, col: 248, top: 201, bottom: 212, layTop: 66, width: 493),
         "hmk12": KJoint(start: 81, base: 6, col: 84, top: 201, bottom: 212, layTop: 82, width: 482),
-        "gsk1": KJoint(start: 371, base: 6, col: 374, top: 213, bottom: 224, layTop: 68, width: 675),
+        "gsk1": KJoint(start: 473, base: 21, col: 476, top: 202, bottom: 212, layTop: 68, width: 690),
         "gsk2": KJoint(start: 148, base: 9, col: 154, top: 197, bottom: 210, layTop: 84, width: 287),
         "gsk4": KJoint(start: 187, base: 6, col: 190, top: 199, bottom: 209, layTop: 66, width: 341),
         "gsk5": KJoint(start: 145, base: 10, col: 152, top: 196, bottom: 210, layTop: 64, width: 227),
@@ -68,7 +68,7 @@ enum Kashida {
         "gsk9": KJoint(start: 170, base: 6, col: 173, top: 201, bottom: 212, layTop: 64, width: 277),
         "gsk10": KJoint(start: 552, base: 6, col: 555, top: 200, bottom: 209, layTop: 82, width: 678),
         "gsk11": KJoint(start: 530, base: 6, col: 533, top: 199, bottom: 209, layTop: 70, width: 654),
-        "gsk12": KJoint(start: 394, base: 6, col: 397, top: 213, bottom: 224, layTop: 68, width: 698),
+        "gsk12": KJoint(start: 496, base: 20, col: 499, top: 202, bottom: 212, layTop: 68, width: 712),
     ]
 
     /// مفصل الكشيدة في نص الشهر (عدد الحروف قبلها) للخطوط الأخرى — نفس مواضع الثلث تقريبًا:
