@@ -720,12 +720,15 @@ enum GalleryShots {
             for info in Catalog.all where focus.contains(info.id) {
                 for font in WFont.allCases { shotAt(info, today, font: font, tag: "today") }
                 for (i, d) in months.enumerated() {
-                    for font in [WFont.thuluth, .naskh, .ruqaa, .nastaliq] { shotAt(info, d, font: font, tag: "m\(i + 1)") }
+                    for font in [WFont.thuluth, .naskh, .kufi, .ruwudu, .katibeh] { shotAt(info, d, font: font, tag: "m\(i + 1)") }
                 }
                 for (t, d) in times { shotAt(info, d, font: .thuluth, tag: "t\(t)") }
                 // الأشهر الشامية
                 Calli.shamiOverride = true
-                for (i, d) in months.enumerated() { shotAt(info, d, font: .thuluth, tag: "shami\(i + 1)") }
+                for (i, d) in months.enumerated() {
+                    shotAt(info, d, font: .thuluth, tag: "shami\(i + 1)")
+                    shotAt(info, d, font: .naskh, tag: "shamin\(i + 1)")
+                }
                 shotAt(info, today, font: .naskh, tag: "shami_today")
                 Calli.shamiOverride = nil
                 // الأرقام الإنجليزية

@@ -33,32 +33,42 @@ struct KMonth {
 }
 
 enum Kashida {
-    /// مواضع الكشيدة في صور الثلث (gmkN / hmkN) — من tools/calli/make_kashida.py
+    /// مواضع الكشيدة في صور الثلث (gmkN / hmkN / gskN للشامية) — من tools/calli/make_kashida.py
     static let table: [String: KJoint] = [
         "gmk1": KJoint(start: 156, base: 6, col: 159, top: 201, bottom: 212, layTop: 84, width: 259),
-        "gmk2": KJoint(start: 82, base: 6, col: 85, top: 202, bottom: 212, layTop: 104, width: 291),
+        "gmk2": KJoint(start: 82, base: 6, col: 85, top: 202, bottom: 212, layTop: 108, width: 291),
         "gmk3": KJoint(start: 301, base: 6, col: 304, top: 202, bottom: 212, layTop: 84, width: 363),
         "gmk4": KJoint(start: 115, base: 6, col: 118, top: 201, bottom: 212, layTop: 64, width: 289),
         "gmk5": KJoint(start: 179, base: 6, col: 182, top: 202, bottom: 212, layTop: 84, width: 241),
-        "gmk6": KJoint(start: 101, base: 6, col: 104, top: 202, bottom: 212, layTop: 104, width: 264),
+        "gmk6": KJoint(start: 101, base: 6, col: 104, top: 202, bottom: 212, layTop: 122, width: 264),
         "gmk7": KJoint(start: 101, base: 6, col: 104, top: 202, bottom: 212, layTop: 84, width: 259),
         "gmk8": KJoint(start: 167, base: 6, col: 170, top: 202, bottom: 212, layTop: 52, width: 450),
-        "gmk9": KJoint(start: 201, base: 6, col: 204, top: 200, bottom: 211, layTop: 104, width: 367),
+        "gmk9": KJoint(start: 201, base: 6, col: 204, top: 200, bottom: 211, layTop: 136, width: 367),
         "gmk10": KJoint(start: 167, base: 6, col: 170, top: 202, bottom: 212, layTop: 64, width: 325),
-        "gmk11": KJoint(start: 170, base: 6, col: 173, top: 200, bottom: 211, layTop: 90, width: 315),
-        "gmk12": KJoint(start: 176, base: 6, col: 179, top: 202, bottom: 212, layTop: 95, width: 380),
+        "gmk11": KJoint(start: 170, base: 6, col: 173, top: 200, bottom: 211, layTop: 104, width: 315),
+        "gmk12": KJoint(start: 176, base: 6, col: 179, top: 202, bottom: 212, layTop: 104, width: 380),
         "hmk1": KJoint(start: 197, base: 6, col: 200, top: 202, bottom: 212, layTop: 62, width: 339),
         "hmk2": KJoint(start: 120, base: 6, col: 123, top: 201, bottom: 212, layTop: 66, width: 220),
-        "hmk3": KJoint(start: 71, base: 6, col: 74, top: 212, bottom: 223, layTop: 82, width: 549),
+        "hmk3": KJoint(start: 71, base: 6, col: 74, top: 212, bottom: 223, layTop: 62, width: 549),
         "hmk4": KJoint(start: 82, base: 24, col: 85, top: 202, bottom: 212, layTop: 87, width: 551),
         "hmk5": KJoint(start: 554, base: 6, col: 557, top: 202, bottom: 212, layTop: 82, width: 715),
         "hmk6": KJoint(start: 571, base: 6, col: 574, top: 202, bottom: 212, layTop: 84, width: 732),
-        "hmk7": KJoint(start: 131, base: 6, col: 134, top: 201, bottom: 212, layTop: 62, width: 326),
+        "hmk7": KJoint(start: 131, base: 6, col: 134, top: 201, bottom: 212, layTop: 104, width: 326),
         "hmk8": KJoint(start: 209, base: 6, col: 212, top: 202, bottom: 212, layTop: 84, width: 365),
         "hmk9": KJoint(start: 179, base: 6, col: 182, top: 201, bottom: 212, layTop: 84, width: 430),
-        "hmk10": KJoint(start: 202, base: 6, col: 205, top: 202, bottom: 212, layTop: 66, width: 297),
-        "hmk11": KJoint(start: 245, base: 6, col: 248, top: 201, bottom: 212, layTop: 84, width: 493),
-        "hmk12": KJoint(start: 81, base: 6, col: 84, top: 201, bottom: 212, layTop: 136, width: 482),
+        "hmk10": KJoint(start: 202, base: 6, col: 205, top: 202, bottom: 212, layTop: 90, width: 297),
+        "hmk11": KJoint(start: 245, base: 6, col: 248, top: 201, bottom: 212, layTop: 66, width: 493),
+        "hmk12": KJoint(start: 81, base: 6, col: 84, top: 201, bottom: 212, layTop: 82, width: 482),
+        "gsk1": KJoint(start: 371, base: 6, col: 374, top: 213, bottom: 224, layTop: 68, width: 675),
+        "gsk2": KJoint(start: 148, base: 9, col: 154, top: 197, bottom: 210, layTop: 84, width: 287),
+        "gsk4": KJoint(start: 187, base: 6, col: 190, top: 199, bottom: 209, layTop: 66, width: 341),
+        "gsk5": KJoint(start: 145, base: 10, col: 152, top: 196, bottom: 210, layTop: 64, width: 227),
+        "gsk6": KJoint(start: 301, base: 6, col: 304, top: 202, bottom: 212, layTop: 104, width: 395),
+        "gsk7": KJoint(start: 166, base: 9, col: 169, top: 202, bottom: 212, layTop: 66, width: 279),
+        "gsk9": KJoint(start: 170, base: 6, col: 173, top: 201, bottom: 212, layTop: 64, width: 277),
+        "gsk10": KJoint(start: 552, base: 6, col: 555, top: 200, bottom: 209, layTop: 82, width: 678),
+        "gsk11": KJoint(start: 530, base: 6, col: 533, top: 199, bottom: 209, layTop: 70, width: 654),
+        "gsk12": KJoint(start: 394, base: 6, col: 397, top: 213, bottom: 224, layTop: 68, width: 698),
     ]
 
     /// مفصل الكشيدة في نص الشهر (عدد الحروف قبلها) للخطوط الأخرى — نفس مواضع الثلث تقريبًا:
@@ -66,14 +76,13 @@ enum Kashida {
     static let gmJoint: [Int?] = [2, 5, 1, 4, 1, 4, 4, 4, 3, 3, 3, 3]
     /// محـرم، صـفر، ربـيع، ربـيع، جمـادى، جمـادى، رجـب، شعـبان، رمضـان، شـوال، ذو الـقعدة، ذو الحجـة
     static let hmJoint: [Int?] = [2, 1, 2, 2, 2, 2, 2, 2, 3, 1, 5, 7]
-    /// الأشهر الشامية: آذار وآب حروفهما كلها منفصلة فلا كشيدة (يُرسمان بالشكل العادي)
-    static let gsJoint: [Int?] = [1, 2, nil, 3, 2, 3, 2, nil, 3, 2, 2, 1]
+    /// الأشهر الشامية: آذار وآب حروفهما كلها منفصلة فلا كشيدة (يُرسمان بالشكل العادي)؛ كانـون بعد النون الأولى
+    /// (بعد الكاف تعلو جرّة الكاف فوق الكشيدة فتلامس الرقم)
+    static let gsJoint: [Int?] = [3, 2, nil, 3, 2, 3, 2, nil, 3, 2, 2, 3]
 
-    /// خطوط بلا حرف المدّ «ـ» (أو تتجاهله): الجسر بين نصفي الكلمة يُرسم بارتفاع وصلة الخط نفسه (نسبة من حجم الخط)،
-    /// مقيسة من ملفات الخطوط عند طرف الوصلة في عدة أشهر
-    static let bridge: [WFont: (lo: CGFloat, hi: CGFloat)] = [
-        .ruqaa: (0.002, 0.052), .nastaliq: (-0.066, -0.046), .blaka: (0.116, 0.141),
-    ]
+    /// خطوط لا مدّ فيها بقواعدها: الرقعة لا تقبل الكشيدة، والنستعليق مدّه غير مدّ النسخ، وبلاكا بلا حرف المدّ —
+    /// تُرسم بالشكل العادي (رقم اليوم قبل الشهر) بنفس المقاس، بدل كشيدة مصطنعة تكسر اتصال الحروف
+    static let noKashida: Set<WFont> = [.ruqaa, .nastaliq, .blaka]
 
     /// ارتفاع الرقم، والفراغ حوله فوق الكشيدة، وبين أسفله وأعلى الوصلة — بكسل صورة السطر (٣ لكل نقطة)
     /// (الرقم بارتفاع جسم الحروف تقريبًا، ومسافة واضحة فوق الكشيدة وعن الحرفين على جانبيه)
@@ -87,9 +96,9 @@ enum Kashida {
     private static var order: [String] = []
     private static let lock = NSLock()
 
-    /// الشهر بالكشيدة ورقم اليوم، أو nil (الإنجليزية، أو شهر حروفه منفصلة) فيُرسم بالشكل العادي
+    /// الشهر بالكشيدة ورقم اليوم، أو nil (الإنجليزية، أو شهر حروفه منفصلة، أو خط بلا كشيدة) فيُرسم بالشكل العادي
     static func month(greg: Bool, m: Int, day: Int, font: WFont, plain: Bool) -> KMonth? {
-        guard !Lang.isEN, (1...12).contains(m) else { return nil }
+        guard !Lang.isEN, (1...12).contains(m), !noKashida.contains(font) else { return nil }
         let shami = greg && Calli.shami
         let numText = ar(day)
         let key = "\(font.rawValue)|\(greg)|\(m)|\(numText)|\(plain)|\(shami)|\(Settings.westernDigits)"
@@ -100,9 +109,12 @@ enum Kashida {
         let run = num.size.width + 2 * padPx / PX
         var out: KMonth?
         let label = greg ? (shami ? Words.gs[m - 1] : Words.gm[m - 1]) : Words.hm[m - 1]
-        if font == .thuluth, !shami, let j = table[(greg ? "gmk" : "hmk") + "\(m)"] {
+        if font == .thuluth {
+            // الثلث من صوره الأصلية فقط (لا يُخلط بخط الثلث في النظام)؛ آذار وآب بالشكل العادي
+            let name = (greg ? (shami ? "gsk" : "gmk") : "hmk") + "\(m)"
+            guard let j = table[name] else { return nil }
             let extra = max(0, Int((run * PX).rounded(.up)) - j.base)
-            if let img = thuluth((greg ? "gmk" : "hmk") + "\(m)", j: j, plain: plain, extra: extra) {
+            if let img = thuluth(name, j: j, plain: plain, extra: extra) {
                 let mid = (CGFloat(j.start) + CGFloat(j.base + extra) / 2) / PX
                 let bottom = (CGFloat(j.top) - gapPx) / PX
                 out = KMonth(img: img, num: num,
@@ -158,7 +170,7 @@ enum Kashida {
         return UIImage(cgImage: out, scale: PX, orientation: .up)
     }
 
-    // MARK: الخطوط الأخرى: الكلمة بخطها وحرف المدّ «ـ» عند المفصل، أو جسر بارتفاع وصلة الخط
+    // MARK: الخطوط الأخرى: الكلمة بخطها وحرف المدّ «ـ» عند المفصل
 
     struct TextOut { let img: UIImage; let start: CGFloat; let end: CGFloat; let strokeTop: CGFloat; let layTop: CGFloat; let bottom: CGFloat }
 
@@ -171,7 +183,7 @@ enum Kashida {
     }
 
     static func text(_ word: String, joint: Int, font: WFont, boxW: CGFloat, run: CGFloat) -> TextOut? {
-        guard UIFont(name: font.ps, size: 20) != nil else { return nil }
+        guard !noKashida.contains(font), UIFont(name: font.ps, size: 20) != nil else { return nil }
         let t = font == .thuluth ? word : AltWord.plain(word)
         let chars = Array(t)
         guard joint > 0, joint < chars.count else { return nil }
@@ -190,31 +202,6 @@ enum Kashida {
         let fmt = UIGraphicsImageRendererFormat()
         fmt.scale = PX
         fmt.opaque = false
-
-        if let br = bridge[font] {
-            // نصفا الكلمة بأشكال الاتصال (‍) وبينهما جسر بارتفاع وصلة الخط
-            let zwj = "\u{200D}"
-            let a = line(prefix + zwj, ct), b = line(zwj + suffix, ct)
-            let ia = CTLineGetBoundsWithOptions(a, .useGlyphPathBounds), ib = CTLineGetBoundsWithOptions(b, .useGlyphPathBounds)
-            let total = ib.width + runU + ia.width
-            let W = margin * 2 + total * k
-            let lo = br.lo * 100, hi = br.hi * 100
-            let img = UIGraphicsImageRenderer(size: CGSize(width: W, height: H), format: fmt).image { c in
-                let g = c.cgContext
-                g.textMatrix = .identity
-                g.translateBy(x: margin, y: baseY)
-                g.scaleBy(x: k, y: -k)
-                // الجزء الثاني يسارًا، والجسر، ثم الجزء الأول يمينًا
-                // موضع النص ليس من حالة الرسم: بعد كل سطر يتقدّم بعرضه، فيُصفَّر قبل كل سطر وإلا انزاح الثاني خارج الصورة
-                g.saveGState(); g.translateBy(x: -ib.minX, y: 0); g.textPosition = .zero; CTLineDraw(b, g); g.restoreGState()
-                g.setFillColor(UIColor.white.cgColor)
-                g.fill(CGRect(x: ib.width - 0.6, y: lo, width: runU + 1.2, height: hi - lo))
-                g.saveGState(); g.translateBy(x: ib.width + runU - ia.minX, y: 0); g.textPosition = .zero; CTLineDraw(a, g); g.restoreGState()
-            }
-            let topU = max(ia.maxY, ib.maxY, hi), botU = min(ia.minY, ib.minY, lo)
-            return TextOut(img: img, start: margin + ib.width * k, end: margin + (ib.width + runU) * k,
-                           strokeTop: baseY - hi * k, layTop: baseY - topU * k, bottom: baseY - botU * k)
-        }
 
         // حرف المدّ نفسه بقدر عرض الرقم
         var ch: UniChar = 0x0640

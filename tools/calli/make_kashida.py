@@ -1,5 +1,5 @@
 """
-يولّد صور الأشهر بالثلث جاهزة للكشيدة (gmkN / hmkN، بزخرفة وبلا زخرفة) وجدول مواضعها لـ Widgets/Kashida.swift،
+يولّد صور الأشهر بالثلث جاهزة للكشيدة (gmkN / hmkN / gskN للشامية، بزخرفة وبلا زخرفة) وجدول مواضعها لـ Widgets/Kashida.swift،
 وصورة «مضى على» (lbl_agoto_t) من صور الخط الأصلية نفسها.
 
 نقطة القطع لكل شهر اختيرت بالعين عند مفصل الكشيدة الطبيعي (ينـاير، رمضـان، ديسـمبر…).
@@ -68,9 +68,9 @@ def main():
             if orn:
                 ref = im
         rows.append((out_name, cut, k0, col, top, bot, layout_top(ref), ref.size[0]))
-    print('    static let table: [String: Joint] = [')
+    print('    static let table: [String: KJoint] = [')
     for n, c, k0, col, t, b, bt, w in rows:
-        print(f'        "{n}": Joint(start: {c}, base: {k0}, col: {col}, top: {t}, bottom: {b}, layTop: {bt}, width: {w}),')
+        print(f'        "{n}": KJoint(start: {c}, base: {k0}, col: {col}, top: {t}, bottom: {b}, layTop: {bt}, width: {w}),')
     print('    ]')
 
 

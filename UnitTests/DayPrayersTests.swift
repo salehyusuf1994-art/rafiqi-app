@@ -70,59 +70,68 @@ final class DayPrayersTests: XCTestCase {
         for i in 1..<t.count { XCTAssertTrue(t[i - 1].time < t[i].time, "الأوقات مرتبة") }
     }
 
-    /// كل الأشهر لها كشيدة بالثلث: الصور موجودة (بزخرفة وبلا زخرفة) بالمقاس المسجّل، وعمود المدّ وصلة نظيفة
+    /// كل الأشهر لها كشيدة بالثلث (والشامية إلا آذار وآب): الصور موجودة بزخرفة وبلا زخرفة بالمقاس المسجّل،
+    /// وعمود المدّ وصلة نظيفة
     func testThuluthKashidaTableAndImages() throws {
-        XCTAssertEqual(Kashida.table.count, 24)
-        for kind in ["gmk", "hmk"] {
-            for m in 1...12 {
-                let name = "\(kind)\(m)"
-                let j = try XCTUnwrap(Kashida.table[name], name)
-                XCTAssertTrue(j.start <= j.col && j.col < j.start + j.base, name)
-                for suf in ["", "_n"] {
-                    let img = try XCTUnwrap(Calli.png(name + suf), name + suf)
-                    let cg = try XCTUnwrap(img.cgImage)
-                    XCTAssertEqual(cg.width, j.width, name + suf)
-                    XCTAssertEqual(cg.height, 323, name + suf)
-                    // عمود المدّ: حبره كله داخل الوصلة
-                    let a = alphaColumn(cg, j.col)
-                    for (y, v) in a.enumerated() where v > 20 {
-                        XCTAssertTrue(y >= j.top - 1 && y <= j.bottom + 1, "\(name + suf) حبر خارج الوصلة عند \(y)")
-                    }
-                    XCTAssertGreaterThan(a[(j.top + j.bottom) / 2], 200, name + suf)
+        let names = (1...12).map { "gmk\($0)" } + (1...12).map { "hmk\($0)" }
+            + [1, 2, 4, 5, 6, 7, 9, 10, 11, 12].map { "gsk\($0)" }
+        XCTAssertEqual(Kashida.table.count, names.count)
+        for name in names {
+            let j = try XCTUnwrap(Kashida.table[name], name)
+            XCTAssertTrue(j.start <= j.col && j.col < j.start + j.base, name)
+            for suf in ["", "_n"] {
+                let img = try XCTUnwrap(Calli.png(name + suf), name + suf)
+                let cg = try XCTUnwrap(img.cgImage)
+                XCTAssertEqual(cg.width, j.width, name + suf)
+                XCTAssertEqual(cg.height, 323, name + suf)
+                // عمود المدّ: حبره كله داخل الوصلة
+                let a = alphaColumn(cg, j.col)
+                for (y, v) in a.enumerated() where v > 20 {
+                    XCTAssertTrue(y >= j.top - 1 && y <= j.bottom + 1, "\(name + suf) حبر خارج الوصلة عند \(y)")
                 }
-                // الشهر الممدود: أعرض من الأصل بقدر الكشيدة، وبنفس الارتفاع
-                let out = try XCTUnwrap(Kashida.thuluth(name, j: j, plain: false, extra: 120))
-                XCTAssertEqual(out.cgImage?.width, j.width + 120, name)
-                XCTAssertEqual(out.size.height, 323 / 3, accuracy: 0.01)
+                XCTAssertGreaterThan(a[(j.top + j.bottom) / 2], 200, name + suf)
             }
+            // الشهر الممدود: أعرض من الأصل بقدر الكشيدة، وبنفس الارتفاع
+            let out = try XCTUnwrap(Kashida.thuluth(name, j: j, plain: false, extra: 120))
+            XCTAssertEqual(out.cgImage?.width, j.width + 120, name)
+            XCTAssertEqual(out.size.height, 323 / 3, accuracy: 0.01)
         }
     }
 
-    /// الخطوط الأخرى: الشهر يُبنى بحرف المدّ أو بالجسر، والكشيدة تتسع لرقم اليوم
+    /// الخطوط الأخرى: الشهر يُبنى بحرف المدّ، والكشيدة تتسع لرقم اليوم ونصفا الكلمة متصلان بها؛
+    /// والخطوط التي لا مدّ فيها (الرقعة والنستعليق وبلاكا) تبقى بالشكل العادي
     func testTextKashidaEveryFont() throws {
         let num = try XCTUnwrap(Kashida.number("٢٥", font: .thuluth))
         XCTAssertGreaterThan(num.size.width, 5)
         let run = num.size.width + 2 * Kashida.padPx / PX
+        var words: [(String, Int?, String)] = []
+        for m in 1...12 {
+            words.append((Words.gm[m - 1], Kashida.gmJoint[m - 1], "gm\(m)"))
+            words.append((Words.hm[m - 1], Kashida.hmJoint[m - 1], "hm\(m)"))
+            words.append((Words.gs[m - 1], Kashida.gsJoint[m - 1], "gs\(m)"))
+        }
         for font in WFont.allCases where font != .thuluth && UIFont(name: font.ps, size: 20) != nil {
-            for m in 1...12 {
-                for (word, joint, box) in [(Words.gm[m - 1], Kashida.gmJoint[m - 1], "gm\(m)"), (Words.hm[m - 1], Kashida.hmJoint[m - 1], "hm\(m)")] {
-                    guard let jn = joint else { continue }
-                    let t = try XCTUnwrap(Kashida.text(word, joint: jn, font: font, boxW: Calli.size(box).width, run: run),
-                                          "\(font.rawValue) \(word)")
-                    XCTAssertGreaterThanOrEqual(t.end - t.start, run - 0.5, "\(font.rawValue) \(word): الكشيدة تتسع للرقم")
-                    XCTAssertTrue(t.start > 0 && t.end < t.img.size.width, "\(font.rawValue) \(word)")
-                    XCTAssertTrue(t.strokeTop > 20 && t.strokeTop < 323 / 3, "\(font.rawValue) \(word)")
-                    // نصفا الكلمة متصلان بالكشيدة من الجهتين (لا ينزاح نصف خارج الصورة ولا يبتعد عنها)
-                    let cg = try XCTUnwrap(t.img.cgImage)
-                    let ink = inkColumns(cg)
-                    let sc = CGFloat(cg.width) / t.img.size.width
-                    let e1 = min(cg.width, Int((t.end + 2) * sc) + 1), e0 = min(Int(t.end * sc), e1 - 1)
-                    let s0 = max(0, Int((t.start - 2) * sc)), s1 = Int(t.start * sc) + 1
-                    XCTAssertTrue(ink[e0..<e1].contains(true), "\(font.rawValue) \(word): الجزء الأول ملاصق للكشيدة")
-                    XCTAssertTrue(ink[s0..<s1].contains(true), "\(font.rawValue) \(word): الجزء الثاني ملاصق للكشيدة")
-                    // الحبر لا يلامس حافتي الصورة (لا قصّ)
-                    XCTAssertFalse(ink.first! || ink.last!, "\(font.rawValue) \(word): مقصوص")
+            for (word, joint, box) in words {
+                guard let jn = joint else { continue }
+                let made = Kashida.text(word, joint: jn, font: font, boxW: Calli.size(box).width, run: run)
+                if Kashida.noKashida.contains(font) {
+                    XCTAssertNil(made, "\(font.rawValue) \(word): بلا كشيدة")
+                    continue
                 }
+                let t = try XCTUnwrap(made, "\(font.rawValue) \(word)")
+                XCTAssertGreaterThanOrEqual(t.end - t.start, run - 0.5, "\(font.rawValue) \(word): الكشيدة تتسع للرقم")
+                XCTAssertTrue(t.start > 0 && t.end < t.img.size.width, "\(font.rawValue) \(word)")
+                XCTAssertTrue(t.strokeTop > 20 && t.strokeTop < 323 / 3, "\(font.rawValue) \(word)")
+                // نصفا الكلمة متصلان بالكشيدة من الجهتين (لا ينزاح نصف خارج الصورة ولا يبتعد عنها)
+                let cg = try XCTUnwrap(t.img.cgImage)
+                let ink = inkColumns(cg)
+                let sc = CGFloat(cg.width) / t.img.size.width
+                let e1 = min(cg.width, Int((t.end + 2) * sc) + 1), e0 = min(Int(t.end * sc), e1 - 1)
+                let s0 = max(0, Int((t.start - 2) * sc)), s1 = Int(t.start * sc) + 1
+                XCTAssertTrue(ink[e0..<e1].contains(true), "\(font.rawValue) \(word): الجزء الأول ملاصق للكشيدة")
+                XCTAssertTrue(ink[s0..<s1].contains(true), "\(font.rawValue) \(word): الجزء الثاني ملاصق للكشيدة")
+                // الحبر لا يلامس حافتي الصورة (لا قصّ)
+                XCTAssertFalse(ink.first! || ink.last!, "\(font.rawValue) \(word): مقصوص")
             }
         }
     }
