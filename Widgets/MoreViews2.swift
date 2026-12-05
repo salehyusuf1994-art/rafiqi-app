@@ -158,34 +158,6 @@ struct TickFrameView: View {
     }
 }
 
-// MARK: - اليوم والصلاة — متوسط
-
-struct DayPrayersMView: View {
-    let entry: HEntry
-    var clock = false
-    var body: some View {
-        Root(entry: entry) {
-            VStack(spacing: 3) {
-                DateStrip(date: entry.date)
-                ZStack {
-                    if clock {
-                        // الساعة خلفية باهتة كبيرة (لا تُقرأ مع حروف اسم اليوم كأنها جزء منه)
-                        Digits(text: hm12(entry.date), size: 80, color: .white, bold: true, tight: true)
-                            .mask(LinearGradient(colors: [.white.opacity(0.30), .white.opacity(0.03)], startPoint: .top, endPoint: .bottom))
-                            .environment(\.layoutDirection, .leftToRight)
-                    }
-                    Fit("wd\(Cal.weekday(entry.date))_t", 240, 60)
-                }
-                .frame(height: 58)
-                PrayerRowCapsule(date: entry.date)
-                Rectangle().fill(Color.white.opacity(0.2)).frame(width: 320, height: 1)
-                LeftToLine(date: entry.date)
-            }
-            .padding(.vertical, 6)
-        }
-    }
-}
-
 // MARK: - اليوم والصلوات بالنقاط — متوسط
 
 struct DayDotsView: View {

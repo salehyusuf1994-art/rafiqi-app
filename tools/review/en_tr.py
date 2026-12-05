@@ -340,6 +340,8 @@ T.update({
 "الشهر ورقم اليوم الكبير": "Month & Large Day",
 "اسم الشهر فوق رقم اليوم الكبير الباهت، وتحتهما التاريخان": "The month over a large faint day number, with both dates below",
 "اليوم والصلاة": "Day & Prayers",
+"الشهر كبيرًا ورقم اليوم في وسطه، واسم اليوم، وأوقات الصلوات مع منتصف الليل، وما مضى وما بقي": "Large month names with the day inside, the weekday, prayer times with midnight, and time since and until",
+"الوقت خافتًا خلف اسم اليوم، والشهر كبيرًا ورقم اليوم في وسطه، وأوقات الصلوات مع منتصف الليل، وما مضى وما بقي": "Faint time behind the weekday, large month names with the day inside, prayer times with midnight, and time since and until",
 "التاريخان، واسم اليوم بخط كبير، وأوقات الصلوات، والباقي على القادمة": "Both dates, a large weekday, prayer times and time to the next prayer",
 "اليوم والصلوات بالنقاط": "Day & Dotted Prayers",
 "اسم اليوم والوقت خلفه، والصلوات في عمودين بالنقاط": "Weekday over the time, with prayers in two dotted columns",

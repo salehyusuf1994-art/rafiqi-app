@@ -680,6 +680,62 @@ enum GalleryShots {
             let name = "\(info.id)__\(fam(f))__\(font.rawValue)__\(tint.0)\(greg ? "__greg" : "").png"
             if let png = r.uiImage?.pngData() { try? png.write(to: dir.appendingPathComponent(name)) }
         }
+        // مراجعة مركّزة (‎-mwid a,b): ويدجتات محددة بكل الخطوط، وبتواريخ وأوقات تغطي كل الأشهر والليل
+        let focus = (UserDefaults.standard.string(forKey: "mwid") ?? "").split(separator: ",").map(String.init)
+        if !focus.isEmpty {
+            var g = Calendar(identifier: .gregorian)
+            g.timeZone = TimeZone(identifier: "Asia/Riyadh") ?? .current
+            func at(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> Date {
+                g.date(from: DateComponents(year: y, month: mo, day: d, hour: h, minute: mi)) ?? Date()
+            }
+            func shotAt(_ info: WInfo, _ date: Date, font: WFont, tag: String) {
+                let f = WidgetFamily.systemMedium
+                let size = WidgetPreview.size(f)
+                var e = HEntry(date: date, slot: .mm, size: size, tint: tints[0].1, greg: false,
+                               weather: weather, preview: true, inApp: false, family: f)
+                var st = WStyle(); st.font = font
+                e.style = st
+                e.kind = info.id
+                let view = info.render(e)
+                    .frame(width: size.width, height: size.height)
+                    .foregroundStyle(Color.primary)
+                    .environment(\.colorScheme, .dark)
+                    // العدّادات تُعرض ثابتة عند وقت اللقطة (لا بوقت التشغيل الحقيقي)
+                    .environment(\.isLuminanceReduced, true)
+                let r = ImageRenderer(content: view)
+                r.scale = 3
+                r.isOpaque = false
+                let name = "\(info.id)__\(font.rawValue)__\(tag).png"
+                if let png = r.uiImage?.pngData() { try? png.write(to: dir.appendingPathComponent(name)) }
+            }
+            let today = at(2026, 12, 5, 14, 13)
+            // يوم من كل شهر ميلادي في ٢٠٢٧ (تمر معها الأشهر الهجرية كلها)، بأرقام من خانة وخانتين
+            let months = [at(2027, 1, 18, 14, 13), at(2027, 2, 14, 14, 13), at(2027, 3, 12, 14, 13), at(2027, 4, 9, 14, 13),
+                          at(2027, 5, 9, 14, 13), at(2027, 6, 21, 14, 13), at(2027, 7, 15, 14, 13), at(2027, 8, 31, 14, 13),
+                          at(2027, 9, 28, 14, 13), at(2027, 10, 10, 14, 13), at(2027, 11, 22, 14, 13), at(2026, 12, 5, 14, 13)]
+            // الليل: قبل منتصف الليل (هو القادم)، وبعده قبل ١٢، وبعد ١٢، وبعد الشروق
+            let times = [("2230", at(2026, 12, 5, 22, 30)), ("2350", at(2026, 12, 5, 23, 50)),
+                         ("0030", at(2026, 12, 6, 0, 30)), ("0615", at(2026, 12, 6, 6, 15)), ("0700", at(2026, 12, 6, 7, 0))]
+            for info in Catalog.all where focus.contains(info.id) {
+                for font in WFont.allCases { shotAt(info, today, font: font, tag: "today") }
+                for (i, d) in months.enumerated() {
+                    for font in [WFont.thuluth, .naskh, .ruqaa, .nastaliq] { shotAt(info, d, font: font, tag: "m\(i + 1)") }
+                }
+                for (t, d) in times { shotAt(info, d, font: .thuluth, tag: "t\(t)") }
+                // الأشهر الشامية
+                Calli.shamiOverride = true
+                for (i, d) in months.enumerated() { shotAt(info, d, font: .thuluth, tag: "shami\(i + 1)") }
+                shotAt(info, today, font: .naskh, tag: "shami_today")
+                Calli.shamiOverride = nil
+                // الأرقام الإنجليزية
+                let wd = Settings.westernDigits
+                Settings.westernDigits = true
+                for font in [WFont.thuluth, .naskh, .tajawal] { shotAt(info, today, font: font, tag: "latn") }
+                Settings.westernDigits = wd
+            }
+            try? "done".write(to: dir.appendingPathComponent("_done.txt"), atomically: true, encoding: .utf8)
+            return
+        }
         for info in Catalog.all {
             for f in info.families {
                 if Catalog.isLock(f) {

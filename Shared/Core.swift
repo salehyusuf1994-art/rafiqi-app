@@ -392,6 +392,21 @@ enum Prayer {
         return PTime(key: .midnight, time: mg.addingTimeInterval(fj.timeIntervalSince(mg) / 2))
     }
 
+    /// يوم قائمة الصلوات مع منتصف الليل: بعد العشاء تبقى قائمة اليوم حتى يمضي منتصف ليلته (فيظهر هو القادم)،
+    /// ثم قائمة الغد؛ وبعد الساعة ١٢ ليلًا، إن تأخر منتصف الليل الشرعي عنها، تبقى قائمة الأمس حتى يمضي
+    static func listDayWithMidnight(_ now: Date) -> Date {
+        let g = Cal.gregCal
+        let today = g.startOfDay(for: now)
+        if let y = g.date(byAdding: .day, value: -1, to: today), let ym = midnight(after: y), now < ym.time { return y }
+        if let tm = midnight(after: today), now >= tm.time { return g.date(byAdding: .day, value: 1, to: today) ?? now }
+        return today
+    }
+
+    /// الصلوات الست ثم منتصف ليلة ذلك اليوم
+    static func dayTimesWithMidnight(_ day: Date) -> [PTime] {
+        dayTimes(day) + [midnight(after: day)].compactMap { $0 }
+    }
+
     /// للسابقة والقادمة: القادمة تشمل الشروق ومنتصف الليل،
     /// والسابقة دائماً صلاة (بعد الشروق يحسب من الفجر، وبعد منتصف الليل يحسب من العشاء)
     static func prevNext(at now: Date) -> (prev: PTime, next: PTime, progress: Double) {

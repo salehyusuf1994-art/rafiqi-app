@@ -266,7 +266,7 @@ enum Words {
                                            "lbl_days": "أيام", "lbl_today": "اليوم", "lbl_now": "الآن",
                                            "lbl_humidity": "الرطوبة", "lbl_wind": "الرياح", "lbl_sunrise": "الشروق",
                                            "lbl_sunset": "الغروب", "lbl_rain": "المطر", "lbl_fasting": "صائم",
-                                           "lbl_leftto": "باقي على", "lbl_next2": "الصلاة القادمة",
+                                           "lbl_leftto": "باقي على", "lbl_agoto": "مضى على", "lbl_next2": "الصلاة القادمة",
                                            "lbl_dayn": "يومًا", "lbl_days2": "يومان"]
 
     private static func num(_ s: Substring) -> Int? { Int(s) }
@@ -533,7 +533,7 @@ extension Words {
                                              "lbl_day": "day", "lbl_days": "days", "lbl_today": "Today", "lbl_now": "Now",
                                              "lbl_humidity": "Humidity", "lbl_wind": "Wind", "lbl_sunrise": "Sunrise",
                                              "lbl_sunset": "Sunset", "lbl_rain": "Rain", "lbl_fasting": "Fasting",
-                                             "lbl_leftto": "Until", "lbl_next2": "Next prayer",
+                                             "lbl_leftto": "Until", "lbl_agoto": "Since", "lbl_next2": "Next prayer",
                                              "lbl_dayn": "days", "lbl_days2": "days"]
 
     /// النص الإنجليزي المقابل لاسم الصورة
